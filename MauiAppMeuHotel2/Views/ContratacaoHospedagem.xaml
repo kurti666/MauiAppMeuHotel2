@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMeuHotel2.Views.ContratacaoHospedagem"
+    Title="Reserva"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="Black">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Image Source="hotel_banner.jpg"
+                   Aspect="AspectFill"
+                   HeightRequest="180"
+                   HorizontalOptions="Fill"
+                   Margin="0,0,0,10"/>
+
+            <Label Text="Cálculo da Diária"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"/>
+
+            <Frame CornerRadius="20" BackgroundColor="#1E1E1E" Padding="15" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Hóspedes" FontSize="18" TextColor="#00BFFF" FontAttributes="Bold"/>
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,2*">
+                        <Label Text="Adultos:" Grid.Row="0" Grid.Column="0" TextColor="White"/>
+                        <Label Text="{Binding Value}" Grid.Row="0" Grid.Column="1" BindingContext="{x:Reference stp_adultos}" TextColor="#00BFFF"/>
+                        <Stepper x:Name="stp_adultos" Minimum="0" Maximum="10" Increment="1" Grid.Row="0" Grid.Column="2"/>
+                        <Label Text="Crianças:" Grid.Row="1" Grid.Column="0" TextColor="White"/>
+                        <Label Text="{Binding Value}" Grid.Row="1" Grid.Column="1" BindingContext="{x:Reference stp_criancas}" TextColor="#00BFFF"/>
+                        <Stepper x:Name="stp_criancas" Minimum="0" Maximum="10" Increment="1" Grid.Row="1" Grid.Column="2"/>
+                    </Grid>
+
+                    <Button Text="Adicionar Hóspedes"
+                            BackgroundColor="#00BFFF"
+                            TextColor="Black"
+                            CornerRadius="15"
+                            FontAttributes="Bold"
+                            Clicked="BtnAddHospedes_Clicked"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="20" BackgroundColor="#1E1E1E" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="Escolha sua Suíte" FontSize="18" TextColor="#00BFFF" FontAttributes="Bold"/>
+                    <Picker x:Name="pck_quarto"
+                            Title="Selecione sua acomodação"
+                            TitleColor="Gray"
+                            TextColor="White"
+                            BackgroundColor="#2A2A2A"
+                            FontSize="16"
+                            Margin="0,5,0,0"/>
+                    <Button Text="Selecionar Suíte"
+                            BackgroundColor="#00BFFF"
+                            TextColor="Black"
+                            CornerRadius="15"
+                            FontAttributes="Bold"
+                            Clicked="BtnSuite_Clicked"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="20" BackgroundColor="#1E1E1E" Padding="15" HasShadow="True">
+                <VerticalStackLayout>
+                    <Label Text="Período da Estadia" FontSize="18" TextColor="#00BFFF" FontAttributes="Bold"/>
+                    <HorizontalStackLayout>
+                        <Label Text="Check-in:" VerticalOptions="Center" TextColor="White"/>
+                        <DatePicker x:Name="dtpck_checkin"
+                                    Format="dd/MM/yyyy"
+                                    TextColor="White"
+                                    BackgroundColor="#2A2A2A"/>
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout>
+                        <Label Text="Check-out:" VerticalOptions="Center" TextColor="White"/>
+                        <DatePicker x:Name="dtpck_checkout"
+                                    Format="dd/MM/yyyy"
+                                    TextColor="White"
+                                    BackgroundColor="#2A2A2A"/>
+                    </HorizontalStackLayout>
+
+                    <Button Text="Definir Estadia"
+                            BackgroundColor="#00BFFF"
+                            TextColor="Black"
+                            CornerRadius="15"
+                            FontAttributes="Bold"
+                            Clicked="BtnEstadia_Clicked"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Avançar"
+                    BackgroundColor="#00BFFF"
+                    TextColor="Black"
+                    CornerRadius="20"
+                    FontAttributes="Bold"
+                    HeightRequest="50"
+                    Clicked="Button_Clicked"/>
+
+            <Image Source="hotel_footer.jpg"
+                   Aspect="AspectFill"
+                   HeightRequest="150"
+                   Margin="0,20,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
+
